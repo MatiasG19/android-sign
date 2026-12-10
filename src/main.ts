@@ -61,10 +61,7 @@ async function run(): Promise<void> {
         }
         fs.copyFileSync(
           signedReleaseFile,
-          path.join(
-            output,
-            signedReleaseFile.split(/(\\|\/)/g).pop() ?? releaseFile.name,
-          ),
+          path.join(output, signedReleaseFile.split(/(\\|\/)/g).pop() ?? releaseFile.name),
         )
       }
     }

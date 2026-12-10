@@ -1,7 +1,9 @@
 name: CI
 
-on: [push]
-
+on:
+  push:
+    branches:
+      - '**'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,33 +11,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Cache Deno dependencies
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.deno
-            ~/.cache/deno
-            /opt/hostedtoolcache/deno
-          key: ${{ runner.os }}-deno-${{ hashFiles('**/deps.ts') }}
-          restore-keys: |
-            ${{ runner.os }}-deno-
-
-      - name: Set up Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
         working-directory: src
-        run: deno cache main.ts
+        run: bun install
 
       - name: Check format
         working-directory: src
-        run: deno fmt --check
+        run: bun fmt --check
 
-      - name: Lint
+      - name: Check project
         working-directory: src
-        run: deno lint
+        run: bun check
 
       - name: Get signing key
         run: echo "SIGNING_KEY=$(cat tests/assets/key_base64.txt | tr -d '\n')" >> $GITHUB_ENV
