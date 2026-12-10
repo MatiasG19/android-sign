@@ -15,12 +15,15 @@ jobs:
         uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
+        working-directory: src
         run: bun install
 
       - name: Check format
+        working-directory: src
         run: bun fmt --check
 
       - name: Check project
+        working-directory: src
         run: bun check
 
       - name: Get signing key
