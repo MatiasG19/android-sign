@@ -11,8 +11,8 @@ updates:
     labels:
       - 'github-actions'
 
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: 'bun'
+    directory: '/src'
     schedule:
       interval: 'monthly'
     groups:
