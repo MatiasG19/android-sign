@@ -63,7 +63,7 @@ steps:
       keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
       keyPassword: ${{ secrets.KEY_PASSWORD }}
     env:
-      BUILD_TOOLS_VERSION: "36.0.0"
+      BUILD_TOOLS_VERSION: '36.0.0'
 ```
 
 ## Develop
