@@ -1,9 +1,9 @@
-import * as exec from "@actions/exec";
-import * as core from "@actions/core";
-import * as io from "@actions/io";
-import * as path from "node:path";
-import * as fs from "node:fs";
-import * as process from "node:process";
+import * as exec from '@actions/exec'
+import * as core from '@actions/core'
+import * as io from '@actions/io'
+import * as path from 'node:path'
+import * as fs from 'node:fs'
+import * as process from 'node:process'
 
 export async function signApkFile(
   apkFile: string,
@@ -15,61 +15,61 @@ export async function signApkFile(
   const buildToolsVersion =
     process.env.BUILD_TOOLS_VERSION ||
     (
-      await exec.getExecOutput("bash", [
-        "-c",
-        "ls /usr/local/lib/android/sdk/build-tools/ | tail -n 1",
+      await exec.getExecOutput('bash', [
+        '-c',
+        'ls /usr/local/lib/android/sdk/build-tools/ | tail -n 1',
       ])
-    ).stdout.trim();
-  core.debug("Build Tools Version: " + buildToolsVersion);
-  const androidHome = process.env.ANDROID_HOME;
+    ).stdout.trim()
+  core.debug('Build Tools Version: ' + buildToolsVersion)
+  const androidHome = process.env.ANDROID_HOME
   if (!androidHome) {
-    core.error("require ANDROID_HOME to be execute");
-    throw new Error("ANDROID_HOME is null");
+    core.error('require ANDROID_HOME to be execute')
+    throw new Error('ANDROID_HOME is null')
   }
-  const buildTools = path.join(androidHome, `build-tools/${buildToolsVersion}`);
+  const buildTools = path.join(androidHome, `build-tools/${buildToolsVersion}`)
   if (!fs.existsSync(buildTools)) {
-    core.error(`Couldn't find the Android build tools @ ${buildTools}`);
+    core.error(`Couldn't find the Android build tools @ ${buildTools}`)
   }
 
-  const zipAlign = path.join(buildTools, "zipalign");
-  core.debug(`Found 'zipalign' @ ${zipAlign}`);
+  const zipAlign = path.join(buildTools, 'zipalign')
+  core.debug(`Found 'zipalign' @ ${zipAlign}`)
 
   // Align the apk file
-  core.debug("Zipaligning APK file");
-  const alignedApkFile = apkFile.replace(".apk", "-aligned.apk");
-  await exec.exec(`"${zipAlign}"`, ["-c", "-v", "4", apkFile]);
-  await exec.exec(`"cp"`, [apkFile, alignedApkFile]);
+  core.debug('Zipaligning APK file')
+  const alignedApkFile = apkFile.replace('.apk', '-aligned.apk')
+  await exec.exec(`"${zipAlign}"`, ['-c', '-v', '4', apkFile])
+  await exec.exec(`"cp"`, [apkFile, alignedApkFile])
 
-  core.debug("Signing APK");
-  const apkSigner = path.join(buildTools, "apksigner");
-  core.debug(`Found apksigner: ${apkSigner}`);
+  core.debug('Signing APK')
+  const apkSigner = path.join(buildTools, 'apksigner')
+  core.debug(`Found apksigner: ${apkSigner}`)
 
   // apksigner sign --ks my-release-key.jks --out my-app-release.apk my-app-unsigned-aligned.apk
-  const signedApkFile = apkFile.replace(".apk", "-signed.apk");
+  const signedApkFile = apkFile.replace('.apk', '-signed.apk')
   const args = [
-    "sign",
-    "--ks",
+    'sign',
+    '--ks',
     signingKeyFile,
-    "--ks-key-alias",
+    '--ks-key-alias',
     alias,
-    "--ks-pass",
+    '--ks-pass',
     `pass:${keyStorePassword}`,
-    "--out",
+    '--out',
     signedApkFile,
-  ];
+  ]
 
   if (keyPassword) {
-    args.push("--key-pass", `pass:${keyPassword}`);
+    args.push('--key-pass', `pass:${keyPassword}`)
   }
-  args.push(alignedApkFile);
+  args.push(alignedApkFile)
 
-  await exec.exec(`"${apkSigner}"`, args);
+  await exec.exec(`"${apkSigner}"`, args)
 
   // Verify
-  core.debug("Verifying signed APK");
-  await exec.exec(`"${apkSigner}"`, ["verify", signedApkFile]);
+  core.debug('Verifying signed APK')
+  await exec.exec(`"${apkSigner}"`, ['verify', signedApkFile])
 
-  return signedApkFile;
+  return signedApkFile
 }
 
 export async function signAabFile(
@@ -79,39 +79,39 @@ export async function signAabFile(
   keyStorePassword: string,
   keyPassword?: string,
 ): Promise<string> {
-  core.debug("Signing AAB");
-  const jarSignerPath = await io.which("jarsigner", true);
-  core.debug(`Found jarsigner: ${jarSignerPath}`);
+  core.debug('Signing AAB')
+  const jarSignerPath = await io.which('jarsigner', true)
+  core.debug(`Found jarsigner: ${jarSignerPath}`)
 
   // jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore myKeyStore.jks
   // -storepass myStorePassword -keypass myKeyPassword myUnsignedAAB.aab alias
   const args = [
-    "-verbose",
-    "-sigalg",
-    "SHA256withRSA",
-    "-digestalg",
-    "SHA-256",
-    "-keystore",
+    '-verbose',
+    '-sigalg',
+    'SHA256withRSA',
+    '-digestalg',
+    'SHA-256',
+    '-keystore',
     signingKeyFile,
-    "-storepass",
+    '-storepass',
     keyStorePassword,
-  ];
+  ]
 
   if (keyPassword) {
-    args.push("-keypass", keyPassword);
+    args.push('-keypass', keyPassword)
   }
 
-  args.push(aabFile, alias);
+  args.push(aabFile, alias)
 
-  await exec.exec(`"${jarSignerPath}"`, args);
+  await exec.exec(`"${jarSignerPath}"`, args)
 
   // Verify
-  core.debug("Verifying signed AAB");
-  await exec.exec(`"${jarSignerPath}"`, ["-verify", aabFile]);
+  core.debug('Verifying signed AAB')
+  await exec.exec(`"${jarSignerPath}"`, ['-verify', aabFile])
 
   // Rename
-  const signedFile = aabFile.replace(".aab", "-signed.aab");
-  await exec.exec(`mv ${aabFile} ${signedFile}`);
+  const signedFile = aabFile.replace('.aab', '-signed.aab')
+  await exec.exec(`mv ${aabFile} ${signedFile}`)
 
-  return signedFile;
+  return signedFile
 }
