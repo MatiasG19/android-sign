@@ -1,23 +1,23 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: 'weekly'
+      interval: "monthly"
     groups:
       patch-dependencies:
-        update-types: 
+        update-types:
           - "patch"
     labels:
-      - 'dependencies'
+      - "github-actions"
 
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: 'weekly'
+      interval: "monthly"
     groups:
       patch-dependencies:
-        update-types: 
+        update-types:
           - "patch"
     labels:
-      - 'github-actions'
+      - "dependencies"

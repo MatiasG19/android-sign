@@ -1,0 +1,21 @@
+{
+  "name": "android-sign",
+  "module": "main.ts",
+  "type": "module",
+  "scripts": {
+    "build": "bun build main.ts --outfile ./dist/index.js --target=node --minify",
+    "lint": "bun lint --fix",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
+    "@actions/io": "^3.0.2"
+  }
+}

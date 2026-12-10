@@ -1,31 +1,31 @@
-name: 'Android Sign 2'
-author: 'MatiasG19'
-description: 'An action to sign an Android release APK or AAB (fork of Tlaster/android-sign)'
+name: "Android Sign 2"
+author: "MatiasG19"
+description: "An action to sign an Android release APK or AAB (fork of Tlaster/android-sign)"
 branding:
-  icon: 'award'
-  color: 'green'
+  icon: "award"
+  color: "green"
 inputs:
   releaseDirectory:
-    description: 'The directory to find your release to sign'
+    description: "The directory to find your release to sign"
     required: true
   signingKeyBase64:
-    description: 'The key used to sign your release in base64 encoded format'
+    description: "The key used to sign your release in base64 encoded format"
     required: true
   alias:
-    description: 'The key alias'
+    description: "The key alias"
     required: true
   keyStorePassword:
-    description: 'The password to the keystore'
+    description: "The password to the keystore"
     required: true
   keyPassword:
-    description: 'The password for the key'
+    description: "The password for the key"
     required: false
   buildDirectory:
-    description: 'The working directory for action, default to build'
+    description: "The working directory for action, default to build"
     required: false
   output:
-    description: 'The output directory for sign, default to build/signed'
+    description: "The output directory for sign, default to build/signed"
     required: false
 runs:
-  using: 'node24'
-  main: 'dist/index.js'
+  using: "node24"
+  main: "dist/index.js"
